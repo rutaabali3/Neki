@@ -1,69 +1,107 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState } from "react";
+import { DedupePanel } from "@/components/DedupePanel";
+import { DispatchPanel } from "@/components/DispatchPanel";
+import { FairnessPanel } from "@/components/FairnessPanel";
+import { IntakePanel } from "@/components/IntakePanel";
+import { OverviewStrip } from "@/components/OverviewStrip";
+import { RebalancePanel } from "@/components/RebalancePanel";
+import { Shell, type TabId } from "@/components/Shell";
+import { VerifyPanel } from "@/components/VerifyPanel";
+
+const TAB_COPY: Record<TabId, { title: string; subtitle: string }> = {
+  all: {
+    title: "Karachi Relief Command Center",
+    subtitle:
+      "Real-time voice intake, fraud sentinel, perishable dispatch, stock rebalancing, equity audits, and delivery verification.",
+  },
+  intake: {
+    title: "Voice-to-Need Intake",
+    subtitle:
+      "Parse Urdu, Roman Urdu, and English requests with instant cross-branch duplicate screening.",
+  },
+  dedupe: {
+    title: "Fraud & Duplicate Sentinel",
+    subtitle:
+      "Detect overlapping relief requests across Karachi branches using explainable similarity scoring.",
+  },
+  dispatch: {
+    title: "Expiry-Aware Donor Dispatch",
+    subtitle:
+      "Convert donor food surplus offers into temperature-adjusted safe pickup windows.",
+  },
+  rebalance: {
+    title: "Inventory Rebalancer",
+    subtitle:
+      "Eliminate branch deficits by moving surplus stock where unmet demand is highest.",
+  },
+  fairness: {
+    title: "Equity & Fairness Audit",
+    subtitle:
+      "Measure per-capita allocation parity and Gini concentration across neighborhoods.",
+  },
+  verify: {
+    title: "Delivery Verification",
+    subtitle:
+      "Assistive claim verification via Gemini Vision or offline demo evidence presets.",
+  },
+};
+
+export default function HomePage() {
+  const [activeTab, setActiveTab] = useState<TabId>("all");
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const handleRequestAdded = () => {
+    setRefreshKey((k) => k + 1);
+  };
+
+  const heading = TAB_COPY[activeTab];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <Shell activeTab={activeTab} onTabChange={setActiveTab}>
+      <div className="mb-5 flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {heading.title}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          <p className="mt-1 max-w-2xl text-sm text-muted">{heading.subtitle}</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        {activeTab !== "all" ? (
+          <button
+            type="button"
+            onClick={() => setActiveTab("all")}
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-card-muted sm:self-auto"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <span aria-hidden="true">←</span>
+            <span>All modules</span>
+          </button>
+        ) : null}
+      </div>
+
+      <OverviewStrip refreshKey={refreshKey} />
+
+      {activeTab === "all" ? (
+        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+          <IntakePanel onRequestAdded={handleRequestAdded} />
+          <DedupePanel />
+          <DispatchPanel />
+          <RebalancePanel />
+          <FairnessPanel />
+          <VerifyPanel />
         </div>
-      </main>
-    </div>
+      ) : (
+        <div className="mx-auto w-full max-w-4xl">
+          {activeTab === "intake" ? (
+            <IntakePanel onRequestAdded={handleRequestAdded} />
+          ) : null}
+          {activeTab === "dedupe" ? <DedupePanel /> : null}
+          {activeTab === "dispatch" ? <DispatchPanel /> : null}
+          {activeTab === "rebalance" ? <RebalancePanel /> : null}
+          {activeTab === "fairness" ? <FairnessPanel /> : null}
+          {activeTab === "verify" ? <VerifyPanel /> : null}
+        </div>
+      )}
+    </Shell>
   );
 }
