@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Neki
 
-## Getting Started
+Neki is a Karachi relief coordination dashboard for organizing beneficiary requests, donor food offers, branch inventory, allocation equity, and delivery checks. Its six modules combine deterministic algorithms with optional Gemini extraction and narration. The application includes seeded demo data and can run without external services.
 
-First, run the development server:
+> **Demo status:** The current store is process-local memory. Data resets when the server restarts and is not shared across server instances. The SQL schema is a persistence design reference; the application does not yet connect to Supabase. Verification is assistive and must not be treated as proof on its own.
+
+## What it does
+
+- **Voice-to-Need Intake:** Accepts typed requests or base64 audio, extracts a structured need, and shows possible duplicates.
+- **Duplicate & Fraud Sentinel:** Ranks similar requests and gives explainable match reasons. Candidates are warnings, not automatic rejections.
+- **Expiry-Aware Donor Dispatch:** Parses surplus offers and calculates a temperature-adjusted safe pickup window.
+- **Inventory Rebalancer:** Suggests transfers from surplus branches to branches with unmet demand and reports the baseline shortfall.
+- **Equity & Fairness Audit:** Calculates allocation fairness metrics, including Gini concentration and per-capita gaps.
+- **Delivery Verification:** Evaluates supplied evidence or a photo and returns a deterministic decision. Low-confidence cases should go to a person.
+
+## Requirements
+
+- Node.js 20 or newer and npm
+- Optional: a Google Gemini API key for model-assisted extraction, image/audio interpretation, and narrative summaries
+
+## Run locally
 
 ```bash
+npm ci
+Copy-Item .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). You can use the dashboard in offline mode without configuring an API key. The offline intake and donor parsers are lightweight demo fallbacks, not production language understanding.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To use Gemini, set `GEMINI_API_KEY` in `.env.local`. Keep this file local and never commit it. `GEMINI_OFFLINE=1` forces offline behavior. Model IDs are configurable; confirm that the selected model supports the requested input and structured output before using it.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project commands
 
-## Learn More
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run the Vitest suite once |
+| `npm run test:watch` | Run Vitest in watch mode |
 
-To learn more about Next.js, take a look at the following resources:
+## Documentation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Architecture and operations](docs/architecture.md)
+- [HTTP API reference](docs/api.md)
+- [Database schema](db/schema.sql)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Technology
 
-## Deploy on Vercel
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, Zod validation, and Vitest. API route handlers live under `src/app/api`; domain logic is in `src/lib`; dashboard panels are in `src/components`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Security and privacy notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The demo stores request details in process memory and includes seeded example data. Avoid entering real beneficiary personal information in an unreviewed deployment. Contact values are currently returned as part of request records; production persistence should hash contact identifiers as described in the SQL schema and apply access controls, retention rules, and consent practices. Gemini requests send supplied text or media to Google's API when enabled. Review that data flow and applicable policies before using real data.
+
+The current API routes are a prototype and do not implement authentication, authorization, rate limiting, or durable audit logging. Add those controls before exposing the application to public or operational use.
