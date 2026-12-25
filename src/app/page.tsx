@@ -62,7 +62,7 @@ export default function HomePage() {
     <Shell activeTab={activeTab} onTabChange={setActiveTab}>
       <div className="mb-5 flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+          <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             {heading.title}
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">{heading.subtitle}</p>
@@ -97,7 +97,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className="mt-4 inline-flex min-h-11 items-center justify-center self-start rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                className="mt-4 inline-flex min-h-11 items-center justify-center self-start rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
                 Open tool
               </button>

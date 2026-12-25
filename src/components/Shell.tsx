@@ -116,10 +116,10 @@ const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-function BrandMark() {
+function BrandMark({ dark = false }: { dark?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-sm ring-1 ring-emerald-400/30">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-sm ring-1 ring-blue-400/30">
         <svg
           className="h-5 w-5"
           viewBox="0 0 24 24"
@@ -142,10 +142,10 @@ function BrandMark() {
         </svg>
       </div>
       <div className="min-w-0 leading-tight">
-        <div className="text-[15px] font-semibold tracking-tight text-foreground">
+        <div className={`text-[15px] font-semibold tracking-tight ${dark ? "text-white" : "text-foreground"}`}>
           Neki
         </div>
-        <div className="text-[11px] font-medium text-muted">
+        <div className={`text-[11px] font-medium ${dark ? "text-slate-400" : "text-muted"}`}>
           Civic Welfare Intel
         </div>
       </div>
@@ -176,14 +176,9 @@ export function Shell({
 }) {
   return (
     <div className="relative flex min-h-screen flex-1 flex-col bg-background text-foreground lg:flex-row">
-      {/* Subtle atmospheric emerald wash */}
-      <div
-        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-64 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(5,150,105,0.09),transparent)] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(16,185,129,0.12),transparent)]"
-        aria-hidden="true"
-      />
 
       {/* Mobile / Tablet sticky header + horizontal pill bar */}
-      <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur-md lg:hidden">
+      <header className="sticky top-0 z-30 border-b border-border bg-white/95 backdrop-blur-md lg:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <BrandMark />
           <PrototypeBadge />
@@ -202,7 +197,7 @@ export function Shell({
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                   active
-                    ? "bg-emerald-600 text-white shadow-sm dark:bg-emerald-500 dark:text-[#07150f]"
+                    ? "bg-blue-700 text-white shadow-sm"
                     : "border border-border bg-card-muted text-muted hover:border-border-strong hover:text-foreground"
                 }`}
               >
@@ -215,9 +210,9 @@ export function Shell({
       </header>
 
       {/* Desktop persistent left sidebar */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[264px] lg:shrink-0 lg:flex-col lg:border-r lg:border-border lg:bg-card/85 lg:backdrop-blur-md">
-        <div className="flex flex-col gap-3.5 border-b border-border/80 px-5 py-5">
-          <BrandMark />
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[264px] lg:shrink-0 lg:flex-col lg:border-r lg:border-[#253449] lg:bg-[#101827] lg:text-slate-100">
+        <div className="flex flex-col gap-3.5 border-b border-[#253449] px-5 py-5">
+          <BrandMark dark />
           <div>
             <PrototypeBadge />
           </div>
@@ -227,7 +222,7 @@ export function Shell({
           aria-label="Primary modules"
           className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
         >
-          <div className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+          <div className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
             Coordination Modules
           </div>
           {NAV_ITEMS.map((item) => {
@@ -240,21 +235,21 @@ export function Shell({
                 aria-current={active ? "page" : undefined}
                 className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-all duration-150 ${
                   active
-                    ? "bg-accent-soft text-emerald-900 ring-1 ring-inset ring-emerald-600/20 dark:text-emerald-200 dark:ring-emerald-400/25"
-                    : "text-muted hover:bg-card-muted hover:text-foreground"
+                    ? "bg-[#f1f6ff] text-[#14233b] ring-1 ring-inset ring-white/15"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {active ? (
                   <span
-                    className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-emerald-600 dark:bg-emerald-400"
+                    className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-blue-400"
                     aria-hidden="true"
                   />
                 ) : null}
                 <span
                   className={`shrink-0 transition-colors ${
                     active
-                      ? "text-emerald-700 dark:text-emerald-400"
-                      : "text-muted group-hover:text-foreground"
+                      ? "text-blue-700"
+                      : "text-slate-400 group-hover:text-white"
                   }`}
                 >
                   {item.icon}
@@ -264,8 +259,8 @@ export function Shell({
                   <span
                     className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                       active
-                        ? "bg-emerald-600/12 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300"
-                        : "bg-card-muted text-muted group-hover:text-foreground"
+                        ? "bg-blue-100 text-blue-800"
+                        : "bg-white/10 text-slate-300 group-hover:text-white"
                     }`}
                   >
                     {item.code}
@@ -276,15 +271,15 @@ export function Shell({
           })}
         </nav>
 
-        <div className="border-t border-border/80 p-4">
-          <div className="rounded-xl border border-border bg-card-muted/70 p-3 text-xs">
-            <div className="flex items-center justify-between gap-2 font-medium text-foreground">
+        <div className="border-t border-[#253449] p-4">
+          <div className="rounded-xl border border-[#2b3b52] bg-[#162235] p-3 text-xs">
+            <div className="flex items-center justify-between gap-2 font-medium text-white">
               <span>Data status</span>
               <span className="font-mono text-[10px] text-amber-700 dark:text-amber-400">
                 DEMO
               </span>
             </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
               Sample records only. This prototype is not connected to live
               branch operations.
             </p>

@@ -41,11 +41,11 @@ export function PanelCard({
   return (
     <section
       id={id}
-      className="animate-panel-enter scroll-mt-28 lg:scroll-mt-8 rounded-2xl border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgba(15,27,22,0.04)] transition-colors duration-200 hover:border-border-strong dark:shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+      className="animate-panel-enter scroll-mt-28 rounded-2xl border border-border bg-card text-card-foreground shadow-[0_8px_30px_rgba(31,55,89,0.06)] transition-colors duration-200 hover:border-border-strong lg:scroll-mt-8"
     >
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border/80 px-5 py-4 sm:px-6">
         <div className="min-w-0 flex-1 space-y-0.5">
-          <h2 className="text-base font-semibold tracking-tight text-foreground">
+          <h2 className="font-serif text-lg font-semibold tracking-tight text-foreground">
             {title}
           </h2>
           <p className="text-xs leading-relaxed text-muted sm:text-[13px]">
