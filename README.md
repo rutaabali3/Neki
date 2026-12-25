@@ -43,8 +43,16 @@ To use Gemini, set `GEMINI_API_KEY` in `.env.local`. Keep this file local and ne
 
 ## Documentation
 
+- [Documentation index](docs/README.md)
+- [Product requirements](docs/product-requirements.md)
+- [UI, UX, and theme specification](docs/ui-ux-and-theme.md)
+- [User workflows](docs/workflows.md)
+- [Module specifications](docs/modules.md)
 - [Architecture and operations](docs/architecture.md)
 - [HTTP API reference](docs/api.md)
+- [Domain rules](docs/domain-rules.md)
+- [Data model](docs/data-model.md)
+- [Engineering plan and roadmap](docs/engineering-plan.md)
 - [Database schema](db/schema.sql)
 
 ## Technology
