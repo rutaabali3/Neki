@@ -12,9 +12,9 @@ import { VerifyPanel } from "@/components/VerifyPanel";
 
 const TAB_COPY: Record<TabId, { title: string; subtitle: string }> = {
   all: {
-    title: "Karachi Relief Command Center",
+    title: "Relief coordination overview",
     subtitle:
-      "Real-time voice intake, fraud sentinel, perishable dispatch, stock rebalancing, equity audits, and delivery verification.",
+      "Explore six prototype tools for intake, duplicate review, donor dispatch, stock planning, equity review, and delivery evidence.",
   },
   intake: {
     title: "Voice-to-Need Intake",
@@ -22,9 +22,9 @@ const TAB_COPY: Record<TabId, { title: string; subtitle: string }> = {
       "Parse Urdu, Roman Urdu, and English requests with instant cross-branch duplicate screening.",
   },
   dedupe: {
-    title: "Fraud & Duplicate Sentinel",
+    title: "Duplicate request review",
     subtitle:
-      "Detect overlapping relief requests across Karachi branches using explainable similarity scoring.",
+      "Find requests with similar details across branches. Similarity is a review signal, not a fraud finding.",
   },
   dispatch: {
     title: "Expiry-Aware Donor Dispatch",
@@ -82,13 +82,27 @@ export default function HomePage() {
       <OverviewStrip refreshKey={refreshKey} />
 
       {activeTab === "all" ? (
-        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-          <IntakePanel onRequestAdded={handleRequestAdded} />
-          <DedupePanel />
-          <DispatchPanel />
-          <RebalancePanel />
-          <FairnessPanel />
-          <VerifyPanel />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {([
+            ["intake", "Record a need", "Enter a request by text or voice, then review extracted details."],
+            ["dedupe", "Review possible duplicates", "Compare similar requests and inspect the matching reasons."],
+            ["dispatch", "Assess a donor offer", "Review item, quantity, readiness, and estimated safe window."],
+            ["rebalance", "Plan stock transfers", "Compare branch stock with demand and inspect proposed moves."],
+            ["fairness", "Review allocation equity", "Compare per-capita allocation across localities."],
+            ["verify", "Review delivery evidence", "Inspect evidence signals and reasons for a delivery claim."],
+          ] as const).map(([id, title, description]) => (
+            <article key={id} className="flex flex-col rounded-2xl border border-border bg-card p-5">
+              <h2 className="text-base font-semibold text-foreground">{title}</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+              <button
+                type="button"
+                onClick={() => setActiveTab(id)}
+                className="mt-4 inline-flex min-h-11 items-center justify-center self-start rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              >
+                Open tool
+              </button>
+            </article>
+          ))}
         </div>
       ) : (
         <div className="mx-auto w-full max-w-4xl">

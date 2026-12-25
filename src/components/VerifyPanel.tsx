@@ -41,7 +41,7 @@ const DEMO_PRESETS: DemoPreset[] = [
   {
     id: "accept",
     label: "Strong Match",
-    shortTag: "Accept",
+    shortTag: "Evidence consistent",
     description: "Goods visible, 96% counted, matching site.",
     tone: "emerald",
     evidence: {
@@ -67,7 +67,7 @@ const DEMO_PRESETS: DemoPreset[] = [
   {
     id: "reject",
     label: "Mismatch",
-    shortTag: "Reject",
+    shortTag: "Evidence mismatch",
     description: "Wrong items, 20% count, mismatched place.",
     tone: "rose",
     evidence: {
@@ -92,8 +92,8 @@ function getVerdictDisplay(
   if (decision.verified) {
     return {
       code: "accept",
-      label: "Accept · Verified",
-      subtitle: "Goods, quantity, and location satisfy verification thresholds.",
+      label: "Evidence meets configured checks",
+      subtitle: "The evidence signals match configured thresholds. A reviewer must confirm the claim.",
       tone: "emerald",
       strokeClass: "stroke-emerald-500",
     };
@@ -113,8 +113,9 @@ function getVerdictDisplay(
   }
   return {
     code: "reject",
-    label: "Reject · Unverified",
-    subtitle: "Insufficient evidence or mismatch detected against delivery claim.",
+    label: "Evidence needs review",
+    subtitle:
+      "The evidence signals do not meet configured checks. Review the claim and reasons before deciding.",
     tone: "rose",
     strokeClass: "stroke-rose-500",
   };

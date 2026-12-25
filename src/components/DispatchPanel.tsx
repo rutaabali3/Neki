@@ -360,7 +360,7 @@ export function DispatchPanel() {
             <div className="flex items-center gap-2">
               {feedTempC !== null && (
                 <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                  Live @ {feedTempC}°C
+                  Demo temperature · {feedTempC}°C
                 </span>
               )}
               <button

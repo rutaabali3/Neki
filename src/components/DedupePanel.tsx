@@ -124,13 +124,13 @@ export function DedupePanel() {
   return (
     <PanelCard
       id="dedupe"
-      title="F2 · Duplicate & Fraud Sentinel"
-      subtitle="Cross-branch similarity scoring across contact number, locality, need type, and message text. Nothing is auto-rejected — reviewers decide."
+      title="F2 · Duplicate Request Review"
+      subtitle="Compare request details across branches. A similarity score is a signal for human review and does not establish fraud."
       badge={
         result ? (
           <StatusBadge tone={result.duplicates.length > 0 ? "amber" : "emerald"}>
             {result.duplicates.length > 0
-              ? `${result.duplicates.length} flagged`
+              ? `${result.duplicates.length} possible matches`
               : "Clear"}
           </StatusBadge>
         ) : (

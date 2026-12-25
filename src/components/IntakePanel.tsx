@@ -587,7 +587,7 @@ export function IntakePanel({ onRequestAdded }: IntakePanelProps) {
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              Live Request Queue
+              Recent requests · demo data
             </h3>
             <button
               type="button"

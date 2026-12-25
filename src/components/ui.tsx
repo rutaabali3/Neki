@@ -97,7 +97,7 @@ export function SourceBadge({
         >
           <path d="M8 1.25c.28 3.2 3.55 6.47 6.75 6.75-3.2.28-6.47 3.55-6.75 6.75-.28-3.2-3.55-6.47-6.75-6.75C4.45 7.72 7.72 4.45 8 1.25Z" />
         </svg>
-        Gemini Live
+        AI assisted · Gemini
       </span>
     );
   }

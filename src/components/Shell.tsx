@@ -49,8 +49,8 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: "dedupe",
     code: "F2",
-    label: "Fraud Sentinel",
-    shortLabel: "F2 Sentinel",
+    label: "Duplicate Review",
+    shortLabel: "Duplicate review",
     icon: (
       <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -153,14 +153,14 @@ function BrandMark() {
   );
 }
 
-function LiveBadge() {
+function PrototypeBadge() {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-500/12 dark:text-emerald-300">
+    <div className="inline-flex items-center gap-2 rounded-full border border-amber-600/25 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-900 dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-200">
       <span
-        className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-live dark:bg-emerald-400"
+        className="h-1.5 w-1.5 rounded-full bg-amber-500 dark:bg-amber-400"
         aria-hidden="true"
       />
-      <span>Karachi Ops · Live</span>
+      <span>Prototype · Demo data</span>
     </div>
   );
 }
@@ -186,7 +186,7 @@ export function Shell({
       <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur-md lg:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <BrandMark />
-          <LiveBadge />
+          <PrototypeBadge />
         </div>
         <nav
           aria-label="Primary modules"
@@ -207,7 +207,7 @@ export function Shell({
                 }`}
               >
                 <span className="opacity-90">{item.icon}</span>
-                <span>{item.shortLabel}</span>
+                <span>{item.label}</span>
               </button>
             );
           })}
@@ -219,7 +219,7 @@ export function Shell({
         <div className="flex flex-col gap-3.5 border-b border-border/80 px-5 py-5">
           <BrandMark />
           <div>
-            <LiveBadge />
+            <PrototypeBadge />
           </div>
         </div>
 
@@ -279,14 +279,14 @@ export function Shell({
         <div className="border-t border-border/80 p-4">
           <div className="rounded-xl border border-border bg-card-muted/70 p-3 text-xs">
             <div className="flex items-center justify-between gap-2 font-medium text-foreground">
-              <span>Network Status</span>
-              <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
-                6/6 ON
+              <span>Data status</span>
+              <span className="font-mono text-[10px] text-amber-700 dark:text-amber-400">
+                DEMO
               </span>
             </div>
             <p className="mt-1 text-[11px] leading-relaxed text-muted">
-              Gemini intelligence with deterministic offline fallbacks across
-              Karachi relief zones.
+              Sample records only. This prototype is not connected to live
+              branch operations.
             </p>
           </div>
         </div>
